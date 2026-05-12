@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: poly-trader-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: poly_trader
+    ports:
+      - "5432:5432"
+    volumes:
+      - poly_trader_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d poly_trader"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  poly_trader_pgdata:

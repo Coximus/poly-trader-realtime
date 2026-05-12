@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "ignoreDeprecations": "6.0",
+    "types": ["node"],
+    "outDir": ".test-dist",
+    "rootDir": ".",
+    "noEmit": false,
+    "declaration": false,
+    "sourceMap": false,
+    "incremental": false,
+    "paths": {}
+  },
+  "include": [
+    "tests/**/*.ts",
+    "src/lib/types.ts",
+    "src/lib/scoring/traderScoring.ts",
+    "src/lib/ui/traderTableUtils.ts",
+    "src/lib/polymarket/profileMetrics.ts",
+    "src/lib/trading/**/*.ts",
+    "src/lib/strategy/**/*.ts"
+  ]
+}
